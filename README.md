@@ -41,11 +41,13 @@ Set `CF_API_KEY`, `CF_ZONE` (and `CF_SUBDOMAIN` if it's not the root record) in 
 sudo ./backup.sh
 ```
 
-Creates `backups/iot-server-home.backup-<date>.tar.gz` and pushes it to Google Drive with `gdrive` (destination: `BACKUP_GDRIVE_DEST`). Local archives older than `BACKUP_KEEP_DAYS` days are deleted. The archive contains:
+Run it as root (e.g. from root's cron), because some data files are root-only. It creates `iot-server-home.backup-<date>.tar.gz` in a `backups` folder next to this repo folder (e.g. `/home/andre/backups`) and pushes it to Google Drive with `gdrive` (destination: `BACKUP_GDRIVE_DEST`). Local archives older than `BACKUP_KEEP_DAYS` days are deleted. The archive contains:
 
-- `ha_server_data/`, without the live InfluxDB data folder and Home Assistant database
+- this whole folder, including `.env`, without the live InfluxDB data folder and Home Assistant database files
 - `influx-backup/`: an online `influx backup`. Restore it with `influx restore`.
 - `home-assistant_v2.db`: a consistent copy of the Home Assistant database. Restore it by stopping Home Assistant and copying it to `ha_server_data/homeassistant/`.
+
+If a snapshot fails, the live files go into the archive instead and a warning is printed. To test without uploading: `sudo SKIP_UPLOAD=1 BACKUP_DIR=/some/dir ./backup.sh`.
 
 ## Security notes
 
