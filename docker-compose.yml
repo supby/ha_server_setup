@@ -88,6 +88,11 @@ services:
     container_name: ${CLUSTER_NAME:?required}_mdns-reflector
     image: flungo/avahi
     restart: unless-stopped
+    # No host port mapping: the host's own avahi-daemon owns UDP 5353.
+    # The reflector reaches the LAN through the `physical` macvlan instead.
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
     environment:
       - REFLECTOR_ENABLE_REFLECTOR=yes
     networks:
