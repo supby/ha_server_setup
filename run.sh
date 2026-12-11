@@ -13,7 +13,6 @@ fi
 mkdir -p ha_server_data/mosquitto/{config,data,log} \
          ha_server_data/zigbee2mqtt_data \
          ha_server_data/nodered_data \
-         ha_server_data/grafana/{config,data} \
          ha_server_data/influx/{config,data} \
          ha_server_data/homeassistant
 

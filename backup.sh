@@ -4,8 +4,8 @@
 # instead of their live files. If a snapshot fails, the live files are
 # archived instead, so a backup is always made.
 #
-# Run as root (from root's cron or with sudo): some data folders, such as
-# Grafana's and the InfluxDB backup files, are root-only.
+# Run as root (from root's cron or with sudo): some data files, such as
+# the InfluxDB backup files, are root-only.
 #
 # Test without uploading:  SKIP_UPLOAD=1 BACKUP_DIR=/some/dir ./backup.sh
 set -uo pipefail
