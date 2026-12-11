@@ -1,0 +1,439 @@
+[
+  {
+    "apiVersion": "influxdata.com/v2alpha1",
+    "kind": "Dashboard",
+    "metadata": {
+      "name": "grafana-default"
+    },
+    "spec": {
+      "name": "default",
+      "description": "Recreated from the Grafana dashboard 'default'",
+      "charts": [
+        {
+          "kind": "Xy",
+          "name": "Wiat detection",
+          "xPos": 0,
+          "yPos": 0,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"wiat-ld2410_binary_sensor_presence\")\n  |> filter(fn: (r) => r._field == \"occupancy\")\n  |> toInt()"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Bathroom 2 detection",
+          "xPos": 6,
+          "yPos": 0,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00124b002513da31\")\n  |> filter(fn: (r) => r._field == \"occupancy\")\n  |> toInt()"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Stairs detection",
+          "xPos": 0,
+          "yPos": 4,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d0008529521\" or r._measurement == \"0x00158d000854a10e\")\n  |> filter(fn: (r) => r._field == \"occupancy\")\n  |> toInt()"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Bathroom 1 detection",
+          "xPos": 6,
+          "yPos": 4,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d008b61a35f\")\n  |> filter(fn: (r) => r._field == \"occupancy\")\n  |> toInt()"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "AirQ",
+          "xPos": 0,
+          "yPos": 8,
+          "width": 6,
+          "height": 5,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "q_A = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"airlyapi_PM10\")\n  |> filter(fn: (r) => r._field == \"value\")\n\nq_B = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"airlyapi_PM2.5\")\n  |> filter(fn: (r) => r._field == \"value\")\n\nq_C = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"airq1_PM2.5\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> movingAverage(n: 10)\n\nq_D = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"airq1_PM10\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> movingAverage(n: 10)\n\nunion(tables: [q_A, q_B, q_C, q_D])"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Pressure",
+          "xPos": 6,
+          "yPos": 8,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "q_A = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00047b83b5\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_B = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00044d2fdb\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_C = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd6e5\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_D = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023919d4\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_E = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd494\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_F = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023280a4\")\n  |> filter(fn: (r) => r._field == \"pressure\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nunion(tables: [q_A, q_B, q_C, q_D, q_E, q_F])"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Temperature",
+          "xPos": 6,
+          "yPos": 12,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "q_A = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00047b83b5\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_B = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00044d2fdb\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_C = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd6e5\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_D = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023919d4\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_E = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd494\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_F = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023280a4\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_G = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0xa4c138522a9c2243\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_H = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffed23fc8\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_I = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffedc349f\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_J = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x003c84fffedc4d45\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_K = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffedf0393\")\n  |> filter(fn: (r) => r._field == \"temperature\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nunion(tables: [q_A, q_B, q_C, q_D, q_E, q_F, q_G, q_H, q_I, q_J, q_K])"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
+          "name": "Humidity",
+          "xPos": 6,
+          "yPos": 16,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "q_A = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00047b83b5\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_B = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00044d2fdb\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_C = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd6e5\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_D = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023919d4\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_E = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00045bd494\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_F = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x00158d00023280a4\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_G = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0xa4c138522a9c2243\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_H = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffed23fc8\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_I = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffedc349f\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_J = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x003c84fffedc4d45\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nq_K = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"0x84ba20fffedf0393\")\n  |> filter(fn: (r) => r._field == \"humidity\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n\nunion(tables: [q_A, q_B, q_C, q_D, q_E, q_F, q_G, q_H, q_I, q_J, q_K])"
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
