@@ -1,12 +1,28 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# Create the data folders, seed example configs on first run, and start the stack.
+# Run as root or as a member of the docker group: sudo ./run.sh
+set -euo pipefail
 
-# Creating necessary directories
-mkdir -p ./ha_server_data/mosquitto/{config,data,log}
-mkdir -p ./ha_server_data/zigbee2mqtt_data
-mkdir -p ./ha_server_data/nodered_data
-mkdir -p ./ha_server_data/grafana/{config,data}
-mkdir -p ./ha_server_data/influx/{config,data}
-mkdir -p ./ha_server_data/homeassistant
+cd "$(dirname "$(readlink -f "$0")")"
 
-# run docker-compose
-sudo docker-compose up -d
+if [ ! -f .env ]; then
+    echo "Missing .env: copy .env.example to .env and fill it in." >&2
+    exit 1
+fi
+
+mkdir -p ha_server_data/mosquitto/{config,data,log} \
+         ha_server_data/zigbee2mqtt_data \
+         ha_server_data/nodered_data \
+         ha_server_data/grafana/{config,data} \
+         ha_server_data/influx/{config,data} \
+         ha_server_data/homeassistant
+
+# The real zigbee2mqtt config is not tracked in git. Seed it from the example
+# on first run only; an existing config is never touched.
+z2m_config=ha_server_data/zigbee2mqtt_data/configuration.yaml
+if [ ! -f "$z2m_config" ]; then
+    cp ha_server_data/zigbee2mqtt_data/configuration.example.yaml "$z2m_config"
+    echo "Created $z2m_config from the example: set the mqtt user and password in it."
+fi
+
+docker compose up -d

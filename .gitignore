@@ -1,3 +1,18 @@
 # dotenv environment variables file
 .env
 .env.test
+
+# Runtime data: only the config templates below are tracked.
+ha_server_data/*
+!ha_server_data/mosquitto/
+ha_server_data/mosquitto/*
+!ha_server_data/mosquitto/config/
+ha_server_data/mosquitto/config/*
+!ha_server_data/mosquitto/config/mosquitto.conf
+!ha_server_data/zigbee2mqtt_data/
+ha_server_data/zigbee2mqtt_data/*
+!ha_server_data/zigbee2mqtt_data/configuration.example.yaml
+
+# backup.sh output
+backups/
+backups-influx/

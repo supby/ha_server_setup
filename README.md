@@ -1,24 +1,52 @@
 # Home Automation server setup
 
-Example of `docker-compose` configuration to run home automation server based on:
+`docker compose` setup for a home automation server:
 
-- Two `zigbee2mqtt` services to support two independednt zigbee networks
-- `mqtt` broker
-- `influxdb` to store time series sensors data
-- `nodered` to build automatizations
-- `ahavi-deamon` to reflect mDNS traffic from internal docker network to host network.
+| Service | What it does | Port |
+|---|---|---|
+| `home-assistant` | Home Assistant | 8123 |
+| `mqtt` | Mosquitto MQTT broker (password auth) | 1884 |
+| `zigbee2mqtt` | Zigbee coordinator bridge to MQTT | 8081 (frontend) |
+| `node-red` | Automations | 1880 |
+| `influxdb` | InfluxDB 2 for time series sensor data | 8086 |
+| `grafana` | Dashboards | 3000 |
+| `mdns-reflector` | Avahi reflector: mDNS between the internal Docker network and the LAN (macvlan) | – |
+| `cloudflare-ddns` | Optional, keeps a Cloudflare DNS record pointed at your public IP | – |
 
-## Pre-requesties
+## Prerequisites
 
-- Create `.env` file based on `.env.example`
-- Set mqtt username and password from `.env` in `zigbee2mqtt` configs:
-  ```
-  mqtt:
-    ...
-    user: my_user
-    password: my_password
-  ```
+1. Copy `.env.example` to `.env` and fill it in. `MDNS_REFLECTOR_IP` must be a free LAN address outside your router's DHCP range.
+2. On first run, `run.sh` creates `ha_server_data/zigbee2mqtt_data/configuration.yaml` from `configuration.example.yaml`. Set the same MQTT user and password as in `.env`:
+   ```yaml
+   mqtt:
+     server: mqtt://mqtt:1884
+     user: my_user
+     password: my_password
+   ```
+   This file holds your real Zigbee network key and devices, so it is not tracked in git.
 
 ## Run
 
-`sudo ./run.sh`
+```bash
+sudo ./run.sh
+```
+
+### Optional: Cloudflare dynamic DNS
+
+Set `CF_API_KEY`, `CF_ZONE` (and `CF_SUBDOMAIN` if it's not the root record) in `.env`, uncomment `COMPOSE_PROFILES=ddns`, then run `./run.sh` again.
+
+## Backup
+
+```bash
+sudo ./backup.sh
+```
+
+Creates `backups/iot-server-home.backup-<date>.tar.gz` and pushes it to Google Drive with `gdrive` (destination: `BACKUP_GDRIVE_DEST`). Local archives older than `BACKUP_KEEP_DAYS` days are deleted. The archive contains:
+
+- `ha_server_data/`, without the live InfluxDB data folder and Home Assistant database
+- `influx-backup/`: an online `influx backup`. Restore it with `influx restore`.
+- `home-assistant_v2.db`: a consistent copy of the Home Assistant database. Restore it by stopping Home Assistant and copying it to `ha_server_data/homeassistant/`.
+
+## Security notes
+
+Node-RED and the zigbee2mqtt frontend have no login by default and are reachable from the whole LAN. Set `adminAuth` in `ha_server_data/nodered_data/settings.js` and `frontend.auth_token` in the zigbee2mqtt config to protect them.
