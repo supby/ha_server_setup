@@ -1,24 +1,34 @@
-version: "3.8"
 services:
   mqtt:
     container_name: ${CLUSTER_NAME:?required}_mqtt
     image: eclipse-mosquitto
+    # Credentials come from the container environment ($$ = literal $),
+    # so they don't show up in the entrypoint command.
     entrypoint: >
         sh -c "mkdir -p /etc/mosquitto &&
-               chown mosquitto /etc/mosquitto/ &&               
-               mosquitto_passwd -c -b /etc/mosquitto/passwd ${MQTT_USER:?required} ${MQTT_PASSWORD:?required} &&
+               chown mosquitto /etc/mosquitto/ &&
+               mosquitto_passwd -c -b /etc/mosquitto/passwd $$MQTT_USER $$MQTT_PASSWORD &&
                chown mosquitto /etc/mosquitto/passwd &&
                chmod 0700 /etc/mosquitto/passwd &&
-               /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf"
+               exec /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf"
     restart: unless-stopped
     networks:
       - internal
     ports:
       - "1884:1884"
+    environment:
+      - MQTT_USER=${MQTT_USER:?required}
+      - MQTT_PASSWORD=${MQTT_PASSWORD:?required}
     volumes:
       - ./ha_server_data/mosquitto/config:/mosquitto/config
       - ./ha_server_data/mosquitto/data:/mosquitto/data
       - ./ha_server_data/mosquitto/log:/mosquitto/log
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -p 1884 -u \"$$MQTT_USER\" -P \"$$MQTT_PASSWORD\" -t '$$SYS/broker/uptime' -C 1 -W 5"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
 
   zigbee2mqtt:
     container_name: ${CLUSTER_NAME:?required}_zigbee2mqtt
@@ -34,9 +44,10 @@ services:
       - ./ha_server_data/zigbee2mqtt_data:/app/data
       - /run/udev:/run/udev:ro
     environment:
-      - TZ=Europe/Warsaw
+      - TZ=${TZ:-Europe/Warsaw}
     depends_on:
-      - mqtt
+      mqtt:
+        condition: service_healthy
 
   node-red:
     container_name: ${CLUSTER_NAME:?required}_node-red
@@ -45,17 +56,17 @@ services:
     networks:
       - internal
     environment:
-      - TZ=Europe/Warsaw
+      - TZ=${TZ:-Europe/Warsaw}
     ports:
       - "1880:1880"
     volumes:
       - ./ha_server_data/nodered_data:/data
       - /var/run/avahi-daemon/socket:/var/run/avahi-daemon/socket
-      
 
   influxdb:
     container_name: ${CLUSTER_NAME:?required}_influxdb
-    image: influxdb:latest
+    # Pinned to 2.x: the init variables and /var/lib/influxdb2 are InfluxDB 2 only.
+    image: influxdb:2
     restart: unless-stopped
     networks:
       - internal
@@ -66,11 +77,17 @@ services:
       - DOCKER_INFLUXDB_INIT_ORG=sensors_data
       - DOCKER_INFLUXDB_INIT_BUCKET=sensors_data
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_ADMIN_TOKEN:?required}
-    volumes:      
+    volumes:
       - ./ha_server_data/influx/data:/var/lib/influxdb2
       - ./ha_server_data/influx/config:/etc/influxdb2
     ports:
       - "8086:8086"
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
 
   grafana:
     image: grafana/grafana-enterprise
@@ -98,7 +115,7 @@ services:
     networks:
       internal:
       physical:
-        ipv4_address: 192.168.1.199
+        ipv4_address: ${MDNS_REFLECTOR_IP:-192.168.1.199}
 
   home-assistant:
     container_name: ${CLUSTER_NAME:?required}_home-assistant
@@ -111,7 +128,23 @@ services:
     volumes:
       - ./ha_server_data/homeassistant:/config
     environment:
-      - TZ=Europe/Warsaw
+      - TZ=${TZ:-Europe/Warsaw}
+
+  # Optional: keeps a Cloudflare DNS record pointed at this server's public IP.
+  # Enable with COMPOSE_PROFILES=ddns in .env.
+  cloudflare-ddns:
+    container_name: ${CLUSTER_NAME:?required}_cloudflare-ddns
+    image: oznu/cloudflare-ddns
+    restart: unless-stopped
+    profiles:
+      - ddns
+    networks:
+      - internal
+    environment:
+      - API_KEY=${CF_API_KEY:-}
+      - ZONE=${CF_ZONE:-}
+      - SUBDOMAIN=${CF_SUBDOMAIN:-}
+      - PROXIED=${CF_PROXIED:-false}
 
 networks:
   internal:
@@ -125,9 +158,5 @@ networks:
       parent: ${HOST_PHY_INTERFACE:?required}
     ipam:
       config:
-        - subnet: "192.168.1.0/24"
-          gateway: "192.168.1.1"
-
-    
-    
-      
+        - subnet: ${LAN_SUBNET:-192.168.1.0/24}
+          gateway: ${LAN_GATEWAY:-192.168.1.1}

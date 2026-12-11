@@ -4,7 +4,7 @@ frontend:
   port: 8080
 mqtt:
   base_topic: zigbee2mqtt
-  server: mqtt://mqtt
+  server: mqtt://mqtt:1884
   include_device_information: true
   keepalive: 60
   reject_unauthorized: true
