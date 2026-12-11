@@ -22,7 +22,7 @@ services:
 
   zigbee2mqtt:
     container_name: ${CLUSTER_NAME:?required}_zigbee2mqtt
-    image: koenkk/zigbee2mqtt
+    image: koenkk/zigbee2mqtt:latest
     networks:
       - internal
     restart: unless-stopped
@@ -102,7 +102,7 @@ services:
 
   home-assistant:
     container_name: ${CLUSTER_NAME:?required}_home-assistant
-    image: ghcr.io/home-assistant/home-assistant:stable
+    image: homeassistant/home-assistant:latest
     restart: unless-stopped
     ports:
       - "8123:8123"
