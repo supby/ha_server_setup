@@ -76,6 +76,9 @@ services:
       - DOCKER_INFLUXDB_INIT_PASSWORD=${INFLUXDB_PASSWORD:?required}
       - DOCKER_INFLUXDB_INIT_ORG=sensors_data
       - DOCKER_INFLUXDB_INIT_BUCKET=sensors_data
+      # Only applied on first setup; change an existing bucket with
+      # `influx bucket update --retention`.
+      - DOCKER_INFLUXDB_INIT_RETENTION=${INFLUXDB_RETENTION:-365d}
       - DOCKER_INFLUXDB_INIT_ADMIN_TOKEN=${INFLUXDB_ADMIN_TOKEN:?required}
     volumes:
       - ./ha_server_data/influx/data:/var/lib/influxdb2
