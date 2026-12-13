@@ -121,22 +121,6 @@ services:
     environment:
       - TZ=${TZ:-Europe/Warsaw}
 
-  # Optional: keeps a Cloudflare DNS record pointed at this server's public IP.
-  # Enable with COMPOSE_PROFILES=ddns in .env.
-  cloudflare-ddns:
-    container_name: ${CLUSTER_NAME:?required}_cloudflare-ddns
-    image: oznu/cloudflare-ddns
-    restart: unless-stopped
-    profiles:
-      - ddns
-    networks:
-      - internal
-    environment:
-      - API_KEY=${CF_API_KEY:-}
-      - ZONE=${CF_ZONE:-}
-      - SUBDOMAIN=${CF_SUBDOMAIN:-}
-      - PROXIED=${CF_PROXIED:-false}
-
 networks:
   internal:
     name: internal

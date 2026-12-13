@@ -10,7 +10,6 @@
 | `node-red` | Automations | 1880 |
 | `influxdb` | InfluxDB 2 for time series sensor data, with its own dashboards UI | 8086 |
 | `mdns-reflector` | Avahi reflector: mDNS between the internal Docker network and the LAN (macvlan) | – |
-| `cloudflare-ddns` | Optional, keeps a Cloudflare DNS record pointed at your public IP | – |
 
 ## Prerequisites
 
@@ -39,10 +38,6 @@ docker exec -i -e INFLUX_TOKEN=<admin token> <CLUSTER_NAME>_influxdb \
     sh -c 'cat > /tmp/d.json && influx apply --org <org> -f /tmp/d.json --force yes' \
     < influx/dashboards/default.json
 ```
-
-### Optional: Cloudflare dynamic DNS
-
-Set `CF_API_KEY`, `CF_ZONE` (and `CF_SUBDOMAIN` if it's not the root record) in `.env`, uncomment `COMPOSE_PROFILES=ddns`, then run `./run.sh` again.
 
 ## Backup
 
