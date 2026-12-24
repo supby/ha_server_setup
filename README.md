@@ -10,10 +10,11 @@
 | `node-red` | Automations | 1880 |
 | `influxdb` | InfluxDB 2 for time series sensor data, with its own dashboards UI | 8086 |
 | `mdns-reflector` | Avahi reflector: mDNS between the internal Docker network and the LAN (macvlan) | – |
+| `matter-server` | Matter controller for Home Assistant, on the internal network and the LAN (macvlan) | 5580 (internal network only) |
 
 ## Prerequisites
 
-1. Copy `.env.example` to `.env` and fill it in. `MDNS_REFLECTOR_IP` must be a free LAN address outside your router's DHCP range.
+1. Copy `.env.example` to `.env` and fill it in. `MDNS_REFLECTOR_IP` and `MATTER_SERVER_IP` must be two free LAN addresses outside your router's DHCP range.
 2. On first run, `run.sh` creates `ha_server_data/zigbee2mqtt_data/configuration.yaml` from `configuration.example.yaml`. Set the same MQTT user and password as in `.env`:
    ```yaml
    mqtt:
@@ -28,6 +29,16 @@
 ```bash
 sudo ./run.sh
 ```
+
+### Matter
+
+In Home Assistant, add the Matter integration and enter `ws://matter-server:5580/ws` as the server URL.
+
+`matter-server` is on two networks: Home Assistant reaches it over `internal`, and it reaches Matter over WiFi/Ethernet devices over `physical`. The devices must be on the same LAN/VLAN as the server, because Matter uses IPv6 link-local addresses.
+
+To keep devices paired with the older `python-matter-server`, stop it and copy its data folder's contents into `ha_server_data/matter-server` before the first `sudo ./run.sh`. The data is imported on the first start. Never run both servers on the same data.
+
+Needs Docker Engine 28.1+ and Compose 2.36+ (for `interface_name`).
 
 ### Dashboards
 
@@ -55,4 +66,4 @@ If a snapshot fails, the live files go into the archive instead and a warning is
 
 ## Security notes
 
-Node-RED and the zigbee2mqtt frontend have no login by default and are reachable from the whole LAN. Set `adminAuth` in `ha_server_data/nodered_data/settings.js` and `frontend.auth_token` in the zigbee2mqtt config to protect them.
+Node-RED and the zigbee2mqtt frontend have no login by default and are reachable from the whole LAN. Set `adminAuth` in `ha_server_data/nodered_data/settings.js` and `frontend.auth_token` in the zigbee2mqtt config to protect them. `matter-server` has no login either, so its port 5580 only listens on the internal Docker network.

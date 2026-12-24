@@ -121,6 +121,32 @@ services:
     environment:
       - TZ=${TZ:-Europe/Warsaw}
 
+  # Home Assistant connects over `internal`: ws://matter-server:5580/ws
+  # Matter devices are found and controlled over `physical` (LAN macvlan).
+  matter-server:
+    container_name: ${CLUSTER_NAME:?required}_matter-server
+    image: ghcr.io/matter-js/matterjs-server:stable
+    restart: unless-stopped
+    environment:
+      - TZ=${TZ:-Europe/Warsaw}
+      # Matter traffic goes over the LAN. The API has no login, so it only
+      # listens on the internal network (localhost is for the healthcheck).
+      - PRIMARY_INTERFACE=lan0
+      - LISTEN_ADDRESS=127.0.0.1,cluster0
+    networks:
+      internal:
+        interface_name: cluster0
+      physical:
+        ipv4_address: ${MATTER_SERVER_IP:-192.168.1.200}
+        interface_name: lan0
+        driver_opts:
+          # Matter needs IPv6 link-local on the LAN. Docker turns IPv6 off on
+          # interfaces of networks without IPv6, so turn it back on here.
+          com.docker.network.endpoint.sysctls: net.ipv6.conf.IFNAME.disable_ipv6=0
+    # The container runs as uid 1000, which must own this folder (see run.sh).
+    volumes:
+      - ./ha_server_data/matter-server:/data
+
 networks:
   internal:
     name: internal
