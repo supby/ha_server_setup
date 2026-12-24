@@ -17,6 +17,11 @@ mkdir -p ha_server_data/mosquitto/{config,data,log} \
          ha_server_data/homeassistant \
          ha_server_data/matter-server
 
+# The matter-server container runs as uid 1000 and must own its data.
+if [ "$(id -u)" -eq 0 ]; then
+    chown -R 1000:1000 ha_server_data/matter-server
+fi
+
 # The real zigbee2mqtt config is not tracked in git. Seed it from the example
 # on first run only; an existing config is never touched.
 z2m_config=ha_server_data/zigbee2mqtt_data/configuration.yaml
