@@ -14,7 +14,8 @@ mkdir -p ha_server_data/mosquitto/{config,data,log} \
          ha_server_data/zigbee2mqtt_data \
          ha_server_data/nodered_data \
          ha_server_data/influx/{config,data} \
-         ha_server_data/homeassistant
+         ha_server_data/homeassistant \
+         ha_server_data/matter-server
 
 # The real zigbee2mqtt config is not tracked in git. Seed it from the example
 # on first run only; an existing config is never touched.
