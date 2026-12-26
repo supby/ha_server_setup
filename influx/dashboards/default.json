@@ -276,6 +276,60 @@
         },
         {
           "kind": "Xy",
+          "name": "CO2",
+          "xPos": 0,
+          "yPos": 13,
+          "width": 6,
+          "height": 4,
+          "geom": "line",
+          "position": "overlaid",
+          "xCol": "_time",
+          "yCol": "_value",
+          "shade": false,
+          "hoverDimension": "auto",
+          "legendOpacity": 1.0,
+          "legendOrientationThreshold": 100000000,
+          "axes": [
+            {
+              "name": "x",
+              "base": "10",
+              "scale": "linear"
+            },
+            {
+              "name": "y",
+              "base": "10",
+              "scale": "linear",
+              "suffix": " ppm"
+            }
+          ],
+          "colors": [
+            {
+              "id": "base",
+              "hex": "#31C0F6",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "1",
+              "hex": "#A500A5",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            },
+            {
+              "id": "2",
+              "hex": "#FF7E27",
+              "name": "Nineteen Eighty Four",
+              "type": "scale"
+            }
+          ],
+          "queries": [
+            {
+              "query": "q_A = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement =~ /^matter_/)\n  |> filter(fn: (r) => r._field == \"co2\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n  |> rename(columns: {_measurement: \"sensor\"})\n\nq_B = from(bucket: \"sensors_data\")\n  |> range(start: v.timeRangeStart, stop:v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"scd4x-co2-esp8266_sensor_co2\")\n  |> filter(fn: (r) => r._field == \"value\")\n  |> timedMovingAverage(every: 5m, period: 10m)\n  |> set(key: \"sensor\", value: \"ESP SCD4x\")\n\nunion(tables: [q_A, q_B])\n  |> keep(columns: [\"_time\", \"_value\", \"sensor\"])\n  |> group(columns: [\"sensor\"])\n  |> sort(columns: [\"_time\"])"
+            }
+          ]
+        },
+        {
+          "kind": "Xy",
           "name": "Pressure",
           "xPos": 6,
           "yPos": 8,
