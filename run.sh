@@ -10,16 +10,21 @@ if [ ! -f .env ]; then
     exit 1
 fi
 
+if [ ! -f go-matter-server.env ]; then
+    echo "Missing go-matter-server.env: copy go-matter-server.env.example and fill it in." >&2
+    exit 1
+fi
+
 mkdir -p ha_server_data/mosquitto/{config,data,log} \
          ha_server_data/zigbee2mqtt_data \
          ha_server_data/nodered_data \
          ha_server_data/influx/{config,data} \
          ha_server_data/homeassistant \
-         ha_server_data/matter-server
+         ha_server_data/go-matter-server
 
 # The matter-server container runs as uid 1000 and must own its data.
 if [ "$(id -u)" -eq 0 ]; then
-    chown -R 1000:1000 ha_server_data/matter-server
+    chown -R 1000:1000 ha_server_data/go-matter-server
 fi
 
 # The real zigbee2mqtt config is not tracked in git. Seed it from the example

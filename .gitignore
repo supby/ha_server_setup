@@ -1,6 +1,7 @@
 # dotenv environment variables file
 .env
 .env.test
+go-matter-server.env
 
 # Runtime data: only the config templates below are tracked.
 ha_server_data/*
