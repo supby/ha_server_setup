@@ -20,7 +20,11 @@ mkdir -p ha_server_data/mosquitto/{config,data,log} \
          ha_server_data/nodered_data \
          ha_server_data/influx/{config,data} \
          ha_server_data/homeassistant \
-         ha_server_data/go-matter-server
+         ha_server_data/go-matter-server \
+         ha_server_data/otbr
+
+# Holds the Thread network key.
+chmod 700 ha_server_data/otbr
 
 # The matter-server container runs as uid 1000 and must own its data.
 if [ "$(id -u)" -eq 0 ]; then

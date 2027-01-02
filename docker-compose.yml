@@ -156,6 +156,53 @@ services:
     cap_drop: [ALL]
     read_only: true
 
+  # Thread border router, with the spare ZBDongle-P as its radio. It has its
+  # own LAN address, so the IPv6 forwarding and firewall rules it needs stay in
+  # the container, and its ports don't clash with zigbee2mqtt or avahi.
+  # Home Assistant connects over `internal`: http://otbr:8081
+  otbr:
+    container_name: ${CLUSTER_NAME:?required}_otbr
+    # Pinned, because `latest` is rebuilt almost every day.
+    image: openthread/border-router:latest@sha256:b4b20a1b732e58f2249188df59de25d31797b6588d94f2e6a5226027447efd23
+    restart: unless-stopped
+    # The API has no login and hands out the Thread network key, so it only
+    # listens on the internal network.
+    entrypoint:
+      - /bin/bash
+      - -ec
+      - |
+        read -r _ _ _ addr _ < <(ip -4 -o addr show dev cluster0)
+        export OT_REST_LISTEN_ADDR="$${addr%/*}"
+        [ -n "$$OT_REST_LISTEN_ADDR" ]
+        exec /init
+    environment:
+      - TZ=${TZ:-Europe/Warsaw}
+      - OT_RCP_DEVICE=spinel+hdlc+uart:///dev/radio?uart-baudrate=460800
+      - OT_INFRA_IF=lan0
+      - OT_THREAD_IF=wpan0
+      - OT_LOG_LEVEL=4
+    devices:
+      - ${THREAD_DEV:?required}:/dev/radio
+      - /dev/net/tun:/dev/net/tun
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv6.conf.all.disable_ipv6=0
+      - net.ipv6.conf.all.forwarding=1
+    networks:
+      internal:
+        interface_name: cluster0
+      physical:
+        ipv4_address: ${OTBR_IP:-192.168.1.201}
+        interface_name: lan0
+        driver_opts:
+          com.docker.network.endpoint.sysctls: net.ipv6.conf.IFNAME.disable_ipv6=0,net.ipv6.conf.IFNAME.accept_ra=2,net.ipv6.conf.IFNAME.accept_ra_rt_info_max_plen=64
+    # Thread network, including its key. Keep it out of git.
+    volumes:
+      - ./ha_server_data/otbr:/data
+
 networks:
   internal:
     name: internal
