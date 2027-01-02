@@ -125,14 +125,20 @@ services:
   # Matter devices are found and controlled over `physical` (LAN macvlan).
   matter-server:
     container_name: ${CLUSTER_NAME:?required}_matter-server
-    image: ghcr.io/matter-js/matterjs-server:stable
+    image: ghcr.io/supby/go-matter-server:latest
     restart: unless-stopped
+    # MQTT login, port and topic, see go-matter-server.env.example.
+    env_file: go-matter-server.env
     environment:
       - TZ=${TZ:-Europe/Warsaw}
-      # Matter traffic goes over the LAN. The API has no login, so it only
-      # listens on the internal network (localhost is for the healthcheck).
-      - PRIMARY_INTERFACE=lan0
-      - LISTEN_ADDRESS=127.0.0.1,cluster0
+      # The API has no login, so it only listens on the internal network.
+      - LISTEN=cluster0
+      # Not the server's LAN address: a macvlan container can't reach its host.
+      - MQTT_BROKER=mqtt://mqtt:1884
+      - DATA_FOLDER=/data
+    depends_on:
+      mqtt:
+        condition: service_healthy
     networks:
       internal:
         interface_name: cluster0
@@ -143,9 +149,12 @@ services:
           # Matter needs IPv6 link-local on the LAN. Docker turns IPv6 off on
           # interfaces of networks without IPv6, so turn it back on here.
           com.docker.network.endpoint.sysctls: net.ipv6.conf.IFNAME.disable_ipv6=0
-    # The container runs as uid 1000, which must own this folder (see run.sh).
+    # Keys and device list. The container runs as uid 1000, which must own this
+    # folder (see run.sh).
     volumes:
-      - ./ha_server_data/matter-server:/data
+      - ./ha_server_data/go-matter-server:/data
+    cap_drop: [ALL]
+    read_only: true
 
 networks:
   internal:
