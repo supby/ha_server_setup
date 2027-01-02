@@ -154,7 +154,6 @@ services:
     volumes:
       - ./ha_server_data/go-matter-server:/data
     cap_drop: [ALL]
-    security_opt: ["no-new-privileges:true"]
     read_only: true
 
 networks:
