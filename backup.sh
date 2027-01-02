@@ -1,5 +1,6 @@
 #!/bin/bash
-# Archive this folder (including .env) and push it to Google Drive.
+# Archive this folder (including .env, go-matter-server.env and the Matter keys)
+# and push it to Google Drive.
 # InfluxDB and the Home Assistant database go in as consistent snapshots
 # instead of their live files. If a snapshot fails, the live files are
 # archived instead, so a backup is always made.
@@ -70,7 +71,10 @@ fi
 # 3. Archive. The snapshots sit at the top level of the archive, next to
 #    the folder itself. tar exits 1 when a live file changes while it is
 #    read (logs etc.); that still leaves a usable archive.
-tar -czf "$ARCHIVE" "${excludes[@]}" "$SETUP" -C "$STAGING" "${snapshots[@]}"
+sources=("$SETUP")
+# Without snapshots, tar would fail because of a -C that nothing follows.
+[ "${#snapshots[@]}" -gt 0 ] && sources+=(-C "$STAGING" "${snapshots[@]}")
+tar -czf "$ARCHIVE" "${excludes[@]}" "${sources[@]}"
 rc=$?
 if [ "$rc" -gt 1 ]; then
     echo "ERROR: tar failed with exit code $rc" >&2
